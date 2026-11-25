@@ -1,14 +1,10 @@
-
 <?php
-// GEMWHIZ — Product Collection
-// Connect to the existing MySQL database.
+// GEMWHIZ - Product Collection
 require_once dirname(__DIR__, 3) . '/private_config/database.php';
 
-// Retrieve all products.
 $sql = "SELECT * FROM products ORDER BY id ASC";
 $result = $conn->query($sql);
 
-// Load the website header.
 include __DIR__ . '/parts/header.php';
 ?>
 
@@ -21,9 +17,43 @@ include __DIR__ . '/parts/header.php';
 </section>
 
 <section class="product-collection">
+
     <h2>Fall Alchemy Collection</h2>
 
-    <div class="product-grid">
+    <div class="product-controls">
+
+        <div class="search-control">
+            <label for="product-search">Search Products</label>
+            <input
+                type="search"
+                id="product-search"
+                placeholder="Search gemstones..."
+            >
+        </div>
+
+        <div class="filter-control">
+            <label for="product-filter">Category</label>
+            <select id="product-filter">
+                <option value="all">All Products</option>
+                <option value="bracelet">Bracelets</option>
+                <option value="pendant">Pendants</option>
+            </select>
+        </div>
+
+        <div class="sort-control">
+            <label for="product-sort">Sort By</label>
+            <select id="product-sort">
+                <option value="default">Default</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="name-desc">Name: Z to A</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="product-grid" id="product-grid">
 
         <?php if ($result && $result->num_rows > 0): ?>
 
@@ -32,6 +62,7 @@ include __DIR__ . '/parts/header.php';
                 <article class="product-card">
 
                     <div class="product-image">
+
                         <?php if (!empty($product['image'])): ?>
 
                             <img
@@ -46,6 +77,7 @@ include __DIR__ . '/parts/header.php';
                             <p>Photo Coming Soon</p>
 
                         <?php endif; ?>
+
                     </div>
 
                     <h3>
@@ -78,13 +110,12 @@ include __DIR__ . '/parts/header.php';
         <?php endif; ?>
 
     </div>
+
 </section>
 
-<?php
-// Load the website footer.
-include __DIR__ . '/parts/footer.php';
+<script src="js/products.js"></script>
 
-// Close the database connection.
+<?php
+include __DIR__ . '/parts/footer.php';
 $conn->close();
 ?>
-
