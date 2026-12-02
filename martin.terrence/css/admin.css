@@ -1,0 +1,265 @@
+/* GEMWHIZ - Product Administration */
+
+:root {
+    --charcoal: #292522;
+    --ivory: #f7f3ed;
+    --copper: #b87333;
+    --white: #ffffff;
+    --border: #ded8d0;
+    --danger: #a83232;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: Arial, sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+}
+
+/* Header */
+
+.admin-header {
+    background: var(--charcoal);
+    color: var(--ivory);
+    padding: 30px 5%;
+}
+
+.admin-header h1 {
+    color: #d4a574;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+.admin-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.admin-header nav a {
+    color: var(--ivory);
+    text-decoration: none;
+}
+
+.admin-header nav a:hover {
+    color: #d4a574;
+}
+
+/* Main Container */
+
+.admin-container {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+.admin-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Product Table */
+
+.table-container {
+    overflow-x: auto;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    background: var(--charcoal);
+    color: var(--white);
+    text-align: left;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.admin-table tr:hover {
+    background: #f3eee7;
+}
+
+.admin-table img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Buttons */
+
+.button,
+.edit-button,
+.delete-button,
+button {
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.button,
+button {
+    background: var(--copper);
+    color: var(--white);
+}
+
+.edit-button {
+    background: var(--charcoal);
+    color: var(--white);
+}
+
+.delete-button {
+    background: var(--danger);
+    color: var(--white);
+}
+
+.admin-actions {
+    white-space: nowrap;
+}
+
+.admin-actions form {
+    display: inline-block;
+    margin: 4px;
+}
+
+button:hover,
+.button:hover,
+.edit-button:hover {
+    opacity: 0.85;
+}
+
+/* Product Forms */
+
+.admin-form,
+.login-container {
+    background: var(--white);
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    max-width: 700px;
+}
+
+.admin-form label,
+.login-container label {
+    display: block;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+.admin-form input,
+.admin-form textarea,
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font: inherit;
+}
+
+.admin-form button,
+.login-container button {
+    margin-top: 24px;
+}
+
+.admin-form a {
+    margin-left: 16px;
+    color: var(--charcoal);
+}
+
+/* Login Page */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-container h1 {
+    color: var(--copper);
+    letter-spacing: 4px;
+}
+
+.login-container button {
+    width: 100%;
+}
+
+.login-container > a {
+    display: block;
+    margin-top: 24px;
+    text-align: center;
+    color: var(--charcoal);
+}
+
+/* Messages */
+
+.admin-message {
+    padding: 14px;
+    background: #e6f0e6;
+    color: #285c32;
+    border-radius: 4px;
+}
+
+.error-message {
+    padding: 14px;
+    background: #fbe7e7;
+    color: var(--danger);
+    border-radius: 4px;
+}
+
+/* Footer */
+
+.admin-footer {
+    padding: 30px;
+    text-align: center;
+    color: #777;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+    .admin-container {
+        padding: 0 16px;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 10px;
+    }
+
+    .admin-form,
+    .login-container {
+        padding: 20px;
+    }
+}
